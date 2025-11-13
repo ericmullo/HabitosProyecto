@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>ProyectoWeb - Hábitos Familiares</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 20px auto;
+    }
+    h1 {
+      text-align: center;
+    }
+    form {
+      border: 1px solid #ccc;
+      padding: 15px;
+      margin-bottom: 20px;
+      border-radius: 6px;
+    }
+    label {
+      display: block;
+      margin-top: 8px;
+    }
+    input, select, button {
+      padding: 6px;
+      margin-top: 4px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .ok { color: green; white-space: pre-wrap; }
+    .error { color: red; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>ProyectoWeb - Pruebas de Backend</h1>
+
+  <h2>1. Registrar miembro (validación de CÉDULA)</h2>
+  <form id="miembro-form">
+    <label>Nombre
+      <input type="text" id="miembro-nombre" required />
+    </label>
+    <label>Cédula (10 dígitos)
+      <input type="text" id="miembro-cedula" required />
+    </label>
+    <label>Edad
+      <input type="number" id="miembro-edad" />
+    </label>
+    <label>Relación (padre, madre, hijo, etc.)
+      <input type="text" id="miembro-relacion" />
+    </label>
+    <button type="submit">Guardar miembro</button>
+    <div id="miembro-respuesta"></div>
+  </form>
+
+  <h2>2. Registrar hábito (validación del CORE)</h2>
+  <p><small>Primero registra al menos un miembro para usar su ID.</small></p>
+  <form id="habito-form">
+    <label>ID del miembro (ej: 1)
+      <input type="number" id="habito-miembroId" required />
+    </label>
+
+    <label>Tipo de hábito
+      <select id="habito-tipoNombre">
+        <option value="sueno">Sueño (horas)</option>
+        <option value="agua">Agua (litros)</option>
+        <option value="correr">Correr (minutos)</option>
+      </select>
+    </label>
+
+    <label>Cantidad
+      <input type="number" step="0.1" id="habito-cantidad" required />
+    </label>
+
+    <label>Fecha
+      <input type="date" id="habito-fecha" required />
+    </label>
+
+    <button type="submit">Guardar hábito</button>
+    <div id="habito-respuesta"></div>
+  </form>
+
+  <script src="main.js"></script>
+</body>
+</html>
